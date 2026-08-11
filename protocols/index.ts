@@ -8,7 +8,7 @@
  * This ensures the protocol registry is populated when the Next.js
  * server starts (via the plugin import chain).
  *
- * Registered protocols: aave-v3, aave-v4, aerodrome, ajna, chainlink, chronicle, compound, cowswap, curve, ethena, frax-ether-v2, hyperliquid, lido, morpho, pendle, rocket-pool, safe, sky, spark, superfluid, uniswap, wrapped, yearn
+ * Registered protocols: aave-v3, aave-v4, aerodrome, ajna, chainlink, chronicle, compound, cowswap, curve, ethena, frax-ether-v2, hyperliquid, lido, morpho, pendle, rocket-pool, safe, sky, spark, superfluid, uniswap, warrant, wrapped, yearn
  */
 
 import { protocolToPlugin, registerProtocol } from "@/lib/protocol-registry";
@@ -35,6 +35,7 @@ import skyDef from "./sky";
 import sparkDef from "./spark";
 import superfluidDef from "./superfluid";
 import uniswapDef from "./uniswap-v3";
+import warrantDef from "./warrant";
 import wrappedDef from "./wrapped";
 import yearnDef from "./yearn-v3";
 
@@ -79,6 +80,8 @@ registerProtocol(superfluidDef);
 registerIntegration(protocolToPlugin(superfluidDef));
 registerProtocol(uniswapDef);
 registerIntegration(protocolToPlugin(uniswapDef));
+registerProtocol(warrantDef);
+registerIntegration(protocolToPlugin(warrantDef));
 registerProtocol(wrappedDef);
 registerIntegration(protocolToPlugin(wrappedDef));
 registerProtocol(yearnDef);
